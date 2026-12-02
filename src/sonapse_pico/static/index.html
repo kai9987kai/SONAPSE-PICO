@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SONAPSE-PICO viewer</title>
+<style>
+:root{--bg:#0e1116;--panel:#161b22;--line:#262d36;--text:#e6e8eb;--dim:#8b949e;--acc:#5cc8a8;--res:#f2b84b;--wall:#2b323c;--bad:#e5686b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,Segoe UI,sans-serif}
+header{display:flex;align-items:baseline;gap:14px;padding:14px 20px;border-bottom:1px solid var(--line)}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}header span{color:var(--dim);font-size:12.5px}
+.tabs{margin-left:auto;display:flex;gap:4px}.tabs button{background:none;border:1px solid var(--line);color:var(--dim);padding:6px 12px;border-radius:6px;cursor:pointer}
+.tabs button.on{color:var(--text);border-color:var(--acc)}
+main{display:grid;grid-template-columns:300px 1fr 320px;gap:14px;padding:14px 20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:0 0 10px;font-weight:600}
+label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:7px 0;color:var(--dim);font-size:13px}
+input,select{background:#0b0e13;border:1px solid var(--line);color:var(--text);border-radius:6px;padding:5px 7px;font:inherit;width:120px}
+select#model{width:100%}
+button.b{background:#1f2630;border:1px solid var(--line);color:var(--text);padding:7px 12px;border-radius:6px;cursor:pointer;font:inherit}
+button.b:hover{border-color:var(--acc)}button.p{background:var(--acc);color:#05231a;border-color:var(--acc);font-weight:600}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+#grid{width:100%;max-width:560px;aspect-ratio:1;display:block;margin:0 auto;image-rendering:pixelated}
+#heat{width:100%;height:150px;display:block;margin-top:10px;background:#0b0e13;border-radius:6px}
+.stat{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed var(--line);font-size:13px}.stat b{font-variant-numeric:tabular-nums}
+.bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13px}.bar i{display:block;height:10px;background:var(--acc);border-radius:3px}
+.bar .t{width:46px;color:var(--dim)}
+#chart{width:100%;height:170px;background:#0b0e13;border-radius:6px}
+#log{font:12px ui-monospace,Consolas,monospace;color:var(--dim);max-height:220px;overflow:auto;white-space:pre-wrap;margin-top:8px}
+.note{color:var(--dim);font-size:12px;margin-top:8px}.ok{color:var(--acc)}.no{color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--dim);font-weight:500}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.hide{display:none}
+</style></head><body>
+<header><h1>SONAPSE-PICO</h1><span>compact recurrent world agents — every frame computed live by the standalone NumPy runtime from an exported <code>.pico</code> file</span>
+<div class="tabs"><button class="on" data-tab="watch">Watch</button><button data-tab="learn">Live learning</button><button data-tab="pkg">Packages</button></div></header>
+<main>
+<section>
+ <div class="card"><h2>Model</h2><select id="model"></select><div id="minfo" class="note"></div></div>
+ <div class="card" id="epctl"><h2>Episode</h2>
+  <label>Split<select id="split"><option value="test">test (locked)</option><option value="val">validation</option></select></label>
+  <label>Seed<input id="seed" type="number" value="0"></label>
+  <label>Grid size<input id="size" type="number" value="13"></label>
+  <label>Resources<input id="nres" type="number" value="5"></label>
+  <label>Max steps<input id="maxs" type="number" value="60"></label>
+  <label>Wall density<input id="wallp" type="number" step="0.02" value="0.18"></label>
+  <label>Sensor noise<input id="noise" type="number" step="0.01" value="0"></label>
+  <label>Speed (ms/step)<input id="speed" type="number" value="120"></label>
+  <div class="row"><button class="b p" id="run">Run episode</button><button class="b" id="pause">Pause</button><button class="b" id="auto">Autoplay: off</button></div>
+ </div>
+</section>
+<section>
+ <div class="card" id="watchview"><canvas id="grid" width="560" height="560"></canvas>
+  <h2 style="margin-top:12px">Hidden state over time <span style="text-transform:none;letter-spacing:0">(rows = sampled units, columns = steps)</span></h2><canvas id="heat" width="600" height="150"></canvas>
+  <div id="src" class="note"></div></div>
+ <div class="card hide" id="learnview"><h2>Live learning — validation success per round</h2><canvas id="chart" width="700" height="170"></canvas>
+  <table id="hist"><thead><tr><th>Round</th><th>Val success</th><th>Collected</th><th>Bytes</th><th>Snapshot</th></tr></thead><tbody></tbody></table>
+  <div id="log"></div></div>
+ <div class="card hide" id="pkgview"><h2>Package byte breakdown</h2><div id="pkg"></div><h2 style="margin-top:16px">Recorded results</h2><div id="rep" class="note">loading…</div></div>
+</section>
+<section>
+ <div class="card"><h2>Step</h2>
+  <div class="stat"><span>Time</span><b id="st">–</b></div><div class="stat"><span>Collected</span><b id="sc">–</b></div>
+  <div class="stat"><span>Outcome</span><b id="so">–</b></div><div class="stat"><span>Session success</span><b id="ss">–</b></div>
+  <h2 style="margin-top:12px">Action probabilities</h2><div id="probs"></div></div>
+ <div class="card"><h2>Live learning</h2>
+  <div class="note" style="margin-top:0">Keeps training the selected model after export: the agent acts, the non-privileged expert labels its states (DAgger), and replay keeps old skills. Each round is quantized, size-checked and saved as a new <code>.pico</code> you can watch. Validation seeds only.</div>
+  <label>Rounds<input id="lr_rounds" type="number" value="5"></label>
+  <label>Episodes / round<input id="lr_eps" type="number" value="200"></label>
+  <label>Epochs / round<input id="lr_ep" type="number" value="3"></label>
+  <label>Learning rate<input id="lr_lr" type="number" step="0.00005" value="0.0001"></label>
+  <label>Val episodes<input id="lr_val" type="number" value="150"></label>
+  <div class="row"><button class="b p" id="lstart">Start</button><button class="b" id="lstop">Stop</button></div>
+  <div id="lstat" class="note"></div></div>
+</section></main>
+<script>
+const $=id=>document.getElementById(id);const AN=["up","down","left","right"];
+let models=[],ep=null,fi=0,timer=null,paused=false,auto=false,sess={n:0,s:0};
+async function api(p,b){const r=await fetch(p,b?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}:{});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j}
+async function loadModels(keep){models=await api("/api/models");const sel=$("model"),cur=keep||sel.value;sel.innerHTML="";
+ const pri=m=>m.path.startsWith("pico-")?0:m.path.startsWith("live/")?1:2;
+ models.filter(m=>!m.error).sort((a,b)=>pri(a)-pri(b)||a.path.localeCompare(b.path)).forEach(m=>{const o=document.createElement("option");o.value=m.path;
+  o.textContent=`${m.path}  ·  ${(m.bytes/1000).toFixed(1)} kB`;sel.appendChild(o)});if(cur&&models.some(m=>m.path===cur))sel.value=cur;info()}
+function info(){const m=models.find(x=>x.path===$("model").value);if(!m)return;const c=m.model;
+ $("minfo").innerHTML=`${c.kind==="gru"?`GRU, ${c.hidden} units`:`Connectome ${c.regions}×${c.region_size}, ${c.edges.length} block edges`} · ${m.dtypes.join("/")} · <b>${m.bytes.toLocaleString()}</b> bytes`;
+ if(!$("pkgview").classList.contains("hide"))pkg()}
+$("model").onchange=()=>{sess={n:0,s:0};info()};
+async function run(){clearTimeout(timer);paused=false;$("pause").textContent="Pause";
+ try{ep=await api("/api/episode",{model:$("model").value,seed:+$("seed").value,split:$("split").value,noise:+$("noise").value,size:+$("size").value,n_res:+$("nres").value,max_steps:+$("maxs").value,wall_p:+$("wallp").value})}
+ catch(e){$("src").innerHTML=`<span class="no">${e.message}</span>`;return}
+ $("src").textContent=`${ep.source} · ${ep.hidden_units} hidden units · ${ep.bytes.toLocaleString()} bytes`;fi=0;tick()}
+function tick(){draw();if(paused)return;if(fi<ep.frames.length-1){fi++;timer=setTimeout(tick,+$("speed").value)}else{sess.n++;sess.s+=ep.success?1:0;
+ $("ss").textContent=`${sess.s}/${sess.n} (${(100*sess.s/sess.n).toFixed(0)}%)`;if(auto){$("seed").value=+$("seed").value+1;timer=setTimeout(run,600)}}}
+function draw(){const f=ep.frames[fi],W=ep.walls,n=W.length,cv=$("grid"),g=cv.getContext("2d"),c=cv.width/n;g.fillStyle="#0b0e13";g.fillRect(0,0,cv.width,cv.height);
+ const vis=new Set();for(let k=0;k<=fi;k++){const p=ep.frames[k].pos;for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)vis.add((p[0]+i)+","+(p[1]+j))}
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){g.fillStyle=W[y][x]?"#2b323c":(vis.has(y+","+x)?"#18202a":"#11151b");g.fillRect(x*c+1,y*c+1,c-2,c-2)}
+ g.strokeStyle="rgba(92,200,168,.35)";g.lineWidth=Math.max(2,c*.12);g.beginPath();ep.frames.slice(0,fi+1).forEach((k,i)=>{const X=k.pos[1]*c+c/2,Y=k.pos[0]*c+c/2;i?g.lineTo(X,Y):g.moveTo(X,Y)});g.stroke();
+ f.res.forEach(r=>{g.fillStyle="#f2b84b";g.beginPath();g.arc(r[1]*c+c/2,r[0]*c+c/2,c*.26,0,7);g.fill()});
+ const p=f.pos;g.strokeStyle="rgba(92,200,168,.8)";g.lineWidth=1.5;g.strokeRect((p[1]-2)*c,(p[0]-2)*c,5*c,5*c);
+ g.fillStyle="#5cc8a8";g.beginPath();g.arc(p[1]*c+c/2,p[0]*c+c/2,c*.34,0,7);g.fill();
+ $("st").textContent=`${f.t} / ${ep.frames[ep.frames.length-1].t}`;$("sc").textContent=f.collected;
+ $("so").innerHTML=fi===ep.frames.length-1?(ep.success?'<span class="ok">success</span>':'<span class="no">failed</span>'):"running";
+ $("probs").innerHTML=(f.probs||[0,0,0,0]).map((v,i)=>`<div class="bar"><span class="t">${AN[i]}</span><i style="width:${v*200}px;opacity:${i===f.action?1:.45}"></i><span>${(v*100).toFixed(0)}%</span></div>`).join("");
+ const hc=$("heat"),h=hc.getContext("2d"),T=ep.frames.length-1,U=(ep.frames[1]||{h:[]}).h.length||1,cw=hc.width/Math.max(T,1),ch=hc.height/U;h.clearRect(0,0,hc.width,hc.height);
+ for(let t=1;t<=fi;t++){const hv=ep.frames[t].h;for(let u=0;u<U;u++){const v=hv[u];h.fillStyle=v>=0?`rgba(92,200,168,${Math.min(1,Math.abs(v))})`:`rgba(229,104,107,${Math.min(1,Math.abs(v))})`;h.fillRect((t-1)*cw,u*ch,Math.ceil(cw),Math.ceil(ch))}}}
+$("run").onclick=run;$("pause").onclick=()=>{if(!ep)return;paused=!paused;$("pause").textContent=paused?"Resume":"Pause";if(!paused)tick()};
+$("auto").onclick=()=>{auto=!auto;$("auto").textContent="Autoplay: "+(auto?"on":"off");if(auto&&(!ep||fi>=ep.frames.length-1))run()};
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));
+ ["watch","learn","pkg"].forEach(t=>$(t+"view").classList.toggle("hide",t!==b.dataset.tab));if(b.dataset.tab==="pkg"){pkg();rep()}});
+async function pkg(){try{const h=await api("/api/inspect?p="+encodeURIComponent($("model").value));let tot=0;
+ $("pkg").innerHTML=`<table><tr><th>Tensor</th><th>dtype</th><th>shape</th><th class="n">data B</th><th class="n">scale B</th></tr>${h.tensors.map(t=>{const s=(t.scale||{}).nbytes||0;tot+=t.nbytes+s;return`<tr><td>${t.name}</td><td>${t.dtype}</td><td>${t.shape.join("×")}</td><td class="n">${t.nbytes.toLocaleString()}</td><td class="n">${s}</td></tr>`}).join("")}<tr><td colspan=3><b>tensors + scales</b></td><td class="n" colspan=2><b>${tot.toLocaleString()}</b></td></tr></table>`}catch(e){$("pkg").textContent=e.message}}
+async function rep(){const r=await api("/api/reports"),t=r["p14_tiers.json"];if(!t){$("rep").textContent="Tier report not generated yet (run experiments/stage4_tiers.py).";return}
+ $("rep").innerHTML=`<table><tr><th>Tier</th><th class="n">Package B</th><th>Arch</th><th class="n">Test success</th><th class="n">Noise</th><th class="n">15×15</th><th class="n">µs/step</th></tr>${["pico-1","pico-3","pico-5"].filter(k=>t[k]).map(k=>{const s=t[k].standalone;return`<tr><td>${k}</td><td class="n">${t[k].package_bytes_measured.toLocaleString()}</td><td>${t[k].arch.kind} ${t[k].arch.hidden||""} ${t[k].precision.join("/")}</td><td class="n">${(s.test.success*100).toFixed(1)}%</td><td class="n">${(s.test_noise05.success*100).toFixed(1)}%</td><td class="n">${(s.test_big15_res6_t90.success*100).toFixed(1)}%</td><td class="n">${s.step_latency_us_b1.toFixed(0)}</td></tr>`}).join("")}</table><div class="note">Recorded results (reports/p14_tiers.json), not live.</div>`}
+async function lstart(){try{await api("/api/learn/start",{model:$("model").value,rounds:+$("lr_rounds").value,episodes:+$("lr_eps").value,epochs:+$("lr_ep").value,lr:+$("lr_lr").value,n_val:+$("lr_val").value});
+ document.querySelector('[data-tab="learn"]').click();poll()}catch(e){$("lstat").innerHTML=`<span class="no">${e.message}</span>`}}
+$("lstart").onclick=lstart;$("lstop").onclick=()=>api("/api/learn/stop",{});
+let lastN=0;async function poll(){const s=await api("/api/learn/status");$("lstat").innerHTML=s.running?'<span class="ok">● training…</span> base: '+s.base:(s.base?"idle · last base: "+s.base:"idle");
+ $("log").textContent=s.log.join("\n");$("log").scrollTop=1e9;const H=s.history;
+ $("hist").querySelector("tbody").innerHTML=H.map(r=>`<tr><td>${r.round}</td><td class="n">${(r.val_success*100).toFixed(1)}% ${r.accepted===false?"<span class=no>rejected</span>":r.round?"<span class=ok>kept</span>":""}</td><td class="n">${(r.val_collected*100).toFixed(1)}%</td><td class="n">${r.bytes.toLocaleString()}</td><td><a href="#" data-p="${r.path}" style="color:var(--acc)">watch</a></td></tr>`).join("");
+ $("hist").querySelectorAll("a").forEach(a=>a.onclick=async e=>{e.preventDefault();await loadModels(a.dataset.p);document.querySelector('[data-tab="watch"]').click();run()});
+ const cv=$("chart"),g=cv.getContext("2d");g.clearRect(0,0,cv.width,cv.height);g.strokeStyle="#262d36";g.fillStyle="#8b949e";g.font="11px system-ui";
+ for(let v=0;v<=1;v+=.25){const y=cv.height-10-v*(cv.height-24);g.beginPath();g.moveTo(34,y);g.lineTo(cv.width-8,y);g.stroke();g.fillText((v*100)+"%",2,y+4)}
+ if(H.length){const X=i=>34+(cv.width-50)*(H.length>1?i/(H.length-1):.5),Y=v=>cv.height-10-v*(cv.height-24);g.strokeStyle="#5cc8a8";g.lineWidth=2;g.beginPath();H.forEach((r,i)=>i?g.lineTo(X(i),Y(r.val_success)):g.moveTo(X(i),Y(r.val_success)));g.stroke();
+  H.forEach((r,i)=>{g.fillStyle="#5cc8a8";g.beginPath();g.arc(X(i),Y(r.val_success),3.5,0,7);g.fill()})}
+ if(H.length!==lastN){lastN=H.length;loadModels()}if(s.running)setTimeout(poll,1500)}
+loadModels().then(()=>{poll();run()});
+</script></body></html>

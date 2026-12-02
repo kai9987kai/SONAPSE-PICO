@@ -1,0 +1,13 @@
+calib pairs 58027
+{'procrustes_norm': 1.007, 'procrustes_lsq': 0.879, 'procrustes_noscale': 1.0, 'random_ortho': 1.007, 'shuffled_pairs': 1.007}
+self_swap            transfer 0.765 (n=102)  continuation 0.944
+none                 transfer 0.000 (n=102)  continuation 0.911
+procrustes_norm      transfer 0.873 (n=102)  continuation 0.942
+procrustes_lsq       transfer 0.863 (n=102)  continuation 0.945
+procrustes_noscale   transfer 0.873 (n=102)  continuation 0.942
+random_ortho         transfer 0.510 (n=102)  continuation 0.924
+shuffled_pairs       transfer 0.500 (n=102)  continuation 0.929
+ridge                transfer 0.902 (n=102)  continuation 0.936
+learned_linear       transfer 0.902 (n=102)  continuation 0.938
+pca16_procrustes     transfer 0.755 (n=102)  continuation 0.943
+pca64_procrustes     transfer 0.882 (n=102)  continuation 0.940

@@ -1,0 +1,116 @@
+{
+ "episodes": 384,
+ "calib_pairs": 58027,
+ "arms": {
+  "self_swap": {
+   "transfer_acc": 0.7647058823529411,
+   "ci95": [
+    0.6737161802309318,
+    0.8364801886826144
+   ],
+   "n_discordant": 102,
+   "continuation_collected": 0.9442708333333334,
+   "cont_se": 0.007163776061183709
+  },
+  "none": {
+   "transfer_acc": 0.0,
+   "ci95": [
+    0.0,
+    0.03629574760774591
+   ],
+   "n_discordant": 102,
+   "continuation_collected": 0.9109375000000001,
+   "cont_se": 0.008347181893108634
+  },
+  "procrustes_norm": {
+   "transfer_acc": 0.8725490196078431,
+   "ci95": [
+    0.794071763006565,
+    0.9239823858347225
+   ],
+   "n_discordant": 102,
+   "continuation_collected": 0.9421875000000001,
+   "cont_se": 0.007158646465020782
+  },
+  "procrustes_lsq": {
+   "transfer_acc": 0.8627450980392157,
+   "ci95": [
+    0.782710889505578,
+    0.9164470975240967
+   ],
+   "n_discordant": 102,
+   "continuation_collected": 0.9447916666666667,
+   "cont_se": 0.007040687788943444
+  },
+  "procrustes_noscale": {
+   "transfer_acc": 0.8725490196078431,
+   "ci95": [
+    0.794071763006565,
+    0.9239823858347225
+   ],
+   "n_discordant": 102,
+   "continuation_collected": 0.9421875000000001,
+   "cont_se": 0.007158646465020782
+  },
+  "random_ortho": {
+   "transfer_acc": 0.5098039215686274,
+   "ci95": [
+    0.4142085151226479,
+    0.6046876466889649
+   ],
+   "n_discordant": 102,
+   "continuation_collected": 0.9244791666666666,
+   "cont_se": 0.007370249835458797
+  },
+  "shuffled_pairs": {
+   "transfer_acc": 0.5,
+   "ci95": [
+    0.40474278556489024,
+    0.5952572144351097
+   ],
+   "n_discordant": 102,
+   "continuation_collected": 0.9291666666666667,
+   "cont_se": 0.007722279988293133
+  },
+  "ridge": {
+   "transfer_acc": 0.9019607843137255,
+   "ci95": [
+    0.8288700711192171,
+    0.9458725631569088
+   ],
+   "n_discordant": 102,
+   "continuation_collected": 0.9364583333333334,
+   "cont_se": 0.007569835158908284
+  },
+  "learned_linear": {
+   "transfer_acc": 0.9019607843137255,
+   "ci95": [
+    0.8288700711192171,
+    0.9458725631569088
+   ],
+   "n_discordant": 102,
+   "continuation_collected": 0.9380208333333334,
+   "cont_se": 0.007549791244004873
+  },
+  "pca16_procrustes": {
+   "transfer_acc": 0.7549019607843137,
+   "ci95": [
+    0.6631806109217161,
+    0.8281195961802174
+   ],
+   "n_discordant": 102,
+   "continuation_collected": 0.9432291666666667,
+   "cont_se": 0.007066076862665332
+  },
+  "pca64_procrustes": {
+   "transfer_acc": 0.8823529411764706,
+   "ci95": [
+    0.8055441009473682,
+    0.9314062097055321
+   ],
+   "n_discordant": 102,
+   "continuation_collected": 0.9401041666666666,
+   "cont_se": 0.007113902630193368
+  }
+ }
+}

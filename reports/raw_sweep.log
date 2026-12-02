@@ -1,0 +1,10 @@
+{"family": "gru", "size": 16, "arm": "A", "seed": 0, "params": 3572, "val_success": 0.5633333333333334, "val_collected": 0.8246666666666667, "val_acc": 0.8799932295192958, "sec": 77.7787458896637}
+{"family": "gru", "size": 16, "arm": "C", "seed": 0, "params": 3572, "val_success": 0.5733333333333334, "val_collected": 0.8386666666666667, "val_acc": 0.8819397427217333, "sec": 126.86006784439087}
+{"family": "gru", "size": 32, "arm": "A", "seed": 0, "params": 8676, "val_success": 0.6666666666666666, "val_collected": 0.8746666666666666, "val_acc": 0.8948036560595802, "sec": 88.28905200958252}
+{"family": "gru", "size": 32, "arm": "C", "seed": 0, "params": 8676, "val_success": 0.68, "val_collected": 0.8886666666666666, "val_acc": 0.90208192281652, "sec": 127.32990455627441}
+{"family": "gru", "size": 128, "arm": "A", "seed": 0, "params": 71556, "val_success": 0.8133333333333334, "val_collected": 0.9346666666666666, "val_acc": 0.9181618144888287, "sec": 137.1822545528412}
+{"family": "gru", "size": 128, "arm": "C", "seed": 0, "params": 71556, "val_success": 0.78, "val_collected": 0.92, "val_acc": 0.9248476641841571, "sec": 220.85849618911743}
+{"family": "gru", "size": 256, "arm": "A", "seed": 0, "params": 241412, "val_success": 0.8166666666666667, "val_collected": 0.9313333333333332, "val_acc": 0.9270480704129993, "sec": 272.7058973312378}
+{"family": "gru", "size": 256, "arm": "C", "seed": 0, "params": 241412, "val_success": 0.8266666666666667, "val_collected": 0.9386666666666668, "val_acc": 0.9344955991875423, "sec": 392.56116461753845}
+{"family": "gru", "size": 512, "arm": "A", "seed": 0, "params": 876036, "val_success": 0.7966666666666666, "val_collected": 0.93, "val_acc": 0.9250169262017603, "sec": 739.0614593029022}
+{"family": "gru", "size": 768, "arm": "A", "seed": 0, "params": 1903876, "val_success": 0.82, "val_collected": 0.9353333333333332, "val_acc": 0.921716316858497, "sec": 1359.3769822120667}

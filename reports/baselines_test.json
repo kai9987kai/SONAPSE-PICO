@@ -1,0 +1,26 @@
+{
+ "test": {
+  "mapper_expert": 0.943,
+  "oracle_bfs_privileged": 1.0,
+  "teacher_A_gru256_fp32": 0.775,
+  "n": 1000
+ },
+ "test_noise05": {
+  "mapper_expert": 0.178,
+  "oracle_bfs_privileged": 1.0,
+  "teacher_A_gru256_fp32": 0.098,
+  "n": 500
+ },
+ "test_big15_res6_t90": {
+  "mapper_expert": 0.986,
+  "oracle_bfs_privileged": 1.0,
+  "teacher_A_gru256_fp32": 0.772,
+  "n": 500
+ },
+ "test_dense_walls": {
+  "mapper_expert": 0.892,
+  "oracle_bfs_privileged": 1.0,
+  "teacher_A_gru256_fp32": 0.608,
+  "n": 500
+ }
+}

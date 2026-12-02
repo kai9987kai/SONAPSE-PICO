@@ -1,0 +1,2 @@
+{"family": "gru", "size": 16, "arm": "A", "seed": 0, "params": 3572, "val_success": 0.5633333333333334, "val_collected": 0.8246666666666667, "val_acc": 0.8799932295192958, "sec": 77.7787458896637}
+{"family": "gru", "size": 16, "arm": "C", "seed": 0, "params": 3572, "val_success": 0.5733333333333334, "val_collected": 0.8386666666666667, "val_acc": 0.8819397427217333, "sec": 126.86006784439087}

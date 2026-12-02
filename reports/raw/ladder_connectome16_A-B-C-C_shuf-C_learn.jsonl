@@ -1,0 +1,10 @@
+{"family": "connectome", "size": 16, "arm": "A", "seed": 0, "params": 12868, "val_success": 0.6633333333333333, "val_collected": 0.8679999999999999, "val_acc": 0.8823628977657414, "sec": 802.4059064388275}
+{"family": "connectome", "size": 16, "arm": "A", "seed": 1, "params": 12868, "val_success": 0.6433333333333333, "val_collected": 0.8633333333333333, "val_acc": 0.8820243737305349, "sec": 732.1915330886841}
+{"family": "connectome", "size": 16, "arm": "B", "seed": 0, "params": 12868, "val_success": 0.6566666666666666, "val_collected": 0.854, "val_acc": 0.8834631008801624, "sec": 441.9511730670929}
+{"family": "connectome", "size": 16, "arm": "B", "seed": 1, "params": 12868, "val_success": 0.6566666666666666, "val_collected": 0.8746666666666666, "val_acc": 0.8795700744752878, "sec": 367.27489256858826}
+{"family": "connectome", "size": 16, "arm": "C", "seed": 0, "params": 12868, "val_success": 0.6633333333333333, "val_collected": 0.8659999999999999, "val_acc": 0.8860020311442113, "sec": 479.11801171302795}
+{"family": "connectome", "size": 16, "arm": "C", "seed": 1, "params": 12868, "val_success": 0.68, "val_collected": 0.8779999999999999, "val_acc": 0.8856635071090048, "sec": 488.77402806282043}
+{"family": "connectome", "size": 16, "arm": "C_shuf", "seed": 0, "params": 12868, "val_success": 0.69, "val_collected": 0.8813333333333333, "val_acc": 0.8861712931618145, "sec": 752.5420479774475}
+{"family": "connectome", "size": 16, "arm": "C_shuf", "seed": 1, "params": 12868, "val_success": 0.6666666666666666, "val_collected": 0.8893333333333334, "val_acc": 0.8871022342586323, "sec": 706.9207277297974}
+{"family": "connectome", "size": 16, "arm": "C_learn", "seed": 0, "params": 12868, "val_success": 0.7066666666666667, "val_collected": 0.8786666666666667, "val_acc": 0.8880331753554502, "sec": 697.1599888801575}
+{"family": "connectome", "size": 16, "arm": "C_learn", "seed": 1, "params": 12868, "val_success": 0.66, "val_collected": 0.8873333333333333, "val_acc": 0.8877792823290453, "sec": 679.7150874137878}

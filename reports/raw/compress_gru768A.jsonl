@@ -1,0 +1,5 @@
+{"tag": "gru768A", "name": "base", "bits": 32, "file_bytes": 7616120, "hidden": 768, "val_success": 0.82, "val_collected": 0.9353333333333332, "phase": "ptq"}
+{"tag": "gru768A", "name": "base", "bits": 16, "file_bytes": 3817592, "hidden": 768, "val_success": 0.82, "val_collected": 0.9353333333333332, "phase": "ptq"}
+{"tag": "gru768A", "name": "base", "bits": 8, "file_bytes": 1927664, "hidden": 768, "val_success": 0.82, "val_collected": 0.9353333333333332, "phase": "ptq"}
+{"tag": "gru768A", "name": "base", "bits": 4, "file_bytes": 978024, "hidden": 768, "val_success": 0.8266666666666667, "val_collected": 0.938, "phase": "ptq"}
+{"tag": "gru768A", "name": "base_qat4", "bits": 4, "file_bytes": 978024, "hidden": 768, "val_success": 0.8333333333333334, "val_collected": 0.9366666666666666, "phase": "qat"}

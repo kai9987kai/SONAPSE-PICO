@@ -1,0 +1,89 @@
+{
+ "tier": "pico-3",
+ "budget_bytes": 3000000,
+ "format": "pico v1",
+ "runtime": "sonapse_pico.runtime v0.1.0 (NumPy)",
+ "architecture": {
+  "hidden": 256,
+  "in_dim": 55,
+  "kind": "gru"
+ },
+ "precision": [
+  "f32",
+  "i4"
+ ],
+ "tensors": [
+  {
+   "name": "w_ih",
+   "dtype": "i4",
+   "shape": [
+    768,
+    55
+   ],
+   "nbytes": 21120,
+   "scale_bytes": 1536
+  },
+  {
+   "name": "w_hh",
+   "dtype": "i4",
+   "shape": [
+    768,
+    256
+   ],
+   "nbytes": 98304,
+   "scale_bytes": 1536
+  },
+  {
+   "name": "b_ih",
+   "dtype": "f32",
+   "shape": [
+    1,
+    768
+   ],
+   "nbytes": 3072,
+   "scale_bytes": 0
+  },
+  {
+   "name": "b_hh",
+   "dtype": "f32",
+   "shape": [
+    1,
+    768
+   ],
+   "nbytes": 3072,
+   "scale_bytes": 0
+  },
+  {
+   "name": "head_w",
+   "dtype": "i4",
+   "shape": [
+    4,
+    256
+   ],
+   "nbytes": 512,
+   "scale_bytes": 8
+  },
+  {
+   "name": "head_b",
+   "dtype": "f32",
+   "shape": [
+    1,
+    4
+   ],
+   "nbytes": 16,
+   "scale_bytes": 0
+  }
+ ],
+ "model_sha256": "96d2bff1aaeb945320215af62a3177dcd7e0a8044672be3bb8895ea24dfc12a5",
+ "model_bytes": 129896,
+ "selection": {
+  "tag": "gru256C",
+  "name": "base_qat4",
+  "bits": 4,
+  "val_success": 0.8333333333333334,
+  "rule": "max validation success under budget"
+ },
+ "lineage": "teacher_A GRU256 (DAgger on MapperExpert labels) -> student training/compression; see reports/",
+ "limitations": "Single synthetic grid task (13x13, 5 resources, 60 steps, 5x5 egocentric view). No language capability. Weights dequantized to float32 at load (storage INT, compute FP32).",
+ "total_bytes": 131469
+}

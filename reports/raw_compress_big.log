@@ -1,0 +1,10 @@
+{"tag": "gru512A", "name": "base", "bits": 32, "file_bytes": 3504760, "hidden": 512, "val_success": 0.7966666666666666, "val_collected": 0.93, "phase": "ptq"}
+{"tag": "gru512A", "name": "base", "bits": 16, "file_bytes": 1758840, "hidden": 512, "val_success": 0.7966666666666666, "val_collected": 0.93, "phase": "ptq"}
+{"tag": "gru512A", "name": "base", "bits": 8, "file_bytes": 892136, "hidden": 512, "val_success": 0.7966666666666666, "val_collected": 0.93, "phase": "ptq"}
+{"tag": "gru512A", "name": "base", "bits": 4, "file_bytes": 455656, "hidden": 512, "val_success": 0.7866666666666666, "val_collected": 0.9253333333333335, "phase": "ptq"}
+{"tag": "gru512A", "name": "base_qat4", "bits": 4, "file_bytes": 455656, "hidden": 512, "val_success": 0.81, "val_collected": 0.9346666666666666, "phase": "qat"}
+{"tag": "gru768A", "name": "base", "bits": 32, "file_bytes": 7616120, "hidden": 768, "val_success": 0.82, "val_collected": 0.9353333333333332, "phase": "ptq"}
+{"tag": "gru768A", "name": "base", "bits": 16, "file_bytes": 3817592, "hidden": 768, "val_success": 0.82, "val_collected": 0.9353333333333332, "phase": "ptq"}
+{"tag": "gru768A", "name": "base", "bits": 8, "file_bytes": 1927664, "hidden": 768, "val_success": 0.82, "val_collected": 0.9353333333333332, "phase": "ptq"}
+{"tag": "gru768A", "name": "base", "bits": 4, "file_bytes": 978024, "hidden": 768, "val_success": 0.8266666666666667, "val_collected": 0.938, "phase": "ptq"}
+{"tag": "gru768A", "name": "base_qat4", "bits": 4, "file_bytes": 978024, "hidden": 768, "val_success": 0.8333333333333334, "val_collected": 0.9366666666666666, "phase": "qat"}

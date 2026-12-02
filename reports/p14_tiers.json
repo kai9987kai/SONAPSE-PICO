@@ -1,0 +1,165 @@
+{
+ "pico-1": {
+  "package_bytes_measured": 131557,
+  "budget": 1000000,
+  "selected": {
+   "tag": "gru256C",
+   "name": "base_qat4",
+   "bits": 4,
+   "val_success": 0.8333333333333334,
+   "rule": "max validation success under budget"
+  },
+  "arch": {
+   "hidden": 256,
+   "in_dim": 55,
+   "kind": "gru"
+  },
+  "precision": [
+   "f32",
+   "i4"
+  ],
+  "sha256": "96d2bff1aaeb945320215af62a3177dcd7e0a8044672be3bb8895ea24dfc12a5",
+  "standalone": {
+   "load_sec": 0.06628819999968982,
+   "rss_before_load": 50520064,
+   "rss_after_load": 52166656,
+   "step_latency_us_b1": 629.5285999999578,
+   "test": {
+    "success": 0.807,
+    "n": 1000,
+    "collected": 0.9408,
+    "steps": 42.772
+   },
+   "test_noise05": {
+    "success": 0.092,
+    "n": 500,
+    "collected": 0.57,
+    "steps": 58.452
+   },
+   "test_big15_res6_t90": {
+    "success": 0.794,
+    "n": 500,
+    "collected": 0.939,
+    "steps": 62.758
+   },
+   "test_dense_walls": {
+    "success": 0.612,
+    "n": 500,
+    "collected": 0.854,
+    "steps": 47.044
+   },
+   "peak_rss": 65011712
+  }
+ },
+ "pico-3": {
+  "package_bytes_measured": 131557,
+  "budget": 3000000,
+  "selected": {
+   "tag": "gru256C",
+   "name": "base_qat4",
+   "bits": 4,
+   "val_success": 0.8333333333333334,
+   "rule": "max validation success under budget"
+  },
+  "arch": {
+   "hidden": 256,
+   "in_dim": 55,
+   "kind": "gru"
+  },
+  "precision": [
+   "f32",
+   "i4"
+  ],
+  "sha256": "96d2bff1aaeb945320215af62a3177dcd7e0a8044672be3bb8895ea24dfc12a5",
+  "standalone": {
+   "load_sec": 0.016228399999818066,
+   "rss_before_load": 50466816,
+   "rss_after_load": 52084736,
+   "step_latency_us_b1": 108.2293499998741,
+   "test": {
+    "success": 0.807,
+    "n": 1000,
+    "collected": 0.9408,
+    "steps": 42.772
+   },
+   "test_noise05": {
+    "success": 0.092,
+    "n": 500,
+    "collected": 0.57,
+    "steps": 58.452
+   },
+   "test_big15_res6_t90": {
+    "success": 0.794,
+    "n": 500,
+    "collected": 0.939,
+    "steps": 62.758
+   },
+   "test_dense_walls": {
+    "success": 0.612,
+    "n": 500,
+    "collected": 0.854,
+    "steps": 47.044
+   },
+   "peak_rss": 65343488
+  }
+ },
+ "pico-5": {
+  "package_bytes_measured": 131557,
+  "budget": 5000000,
+  "selected": {
+   "tag": "gru256C",
+   "name": "base_qat4",
+   "bits": 4,
+   "val_success": 0.8333333333333334,
+   "rule": "max validation success under budget"
+  },
+  "arch": {
+   "hidden": 256,
+   "in_dim": 55,
+   "kind": "gru"
+  },
+  "precision": [
+   "f32",
+   "i4"
+  ],
+  "sha256": "96d2bff1aaeb945320215af62a3177dcd7e0a8044672be3bb8895ea24dfc12a5",
+  "standalone": {
+   "load_sec": 0.018010299999332346,
+   "rss_before_load": 50524160,
+   "rss_after_load": 52142080,
+   "step_latency_us_b1": 108.4473999999318,
+   "test": {
+    "success": 0.807,
+    "n": 1000,
+    "collected": 0.9408,
+    "steps": 42.772
+   },
+   "test_noise05": {
+    "success": 0.092,
+    "n": 500,
+    "collected": 0.57,
+    "steps": 58.452
+   },
+   "test_big15_res6_t90": {
+    "success": 0.794,
+    "n": 500,
+    "collected": 0.939,
+    "steps": 62.758
+   },
+   "test_dense_walls": {
+    "success": 0.612,
+    "n": 500,
+    "collected": 0.854,
+    "steps": 47.044
+   },
+   "peak_rss": 68198400
+  }
+ },
+ "runtime_accounting": {
+  "runtime_py_bytes": 5748,
+  "numpy_installed_bytes": 31416030,
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.28120-SP0",
+  "note": "Python interpreter itself not counted; full app > 5 MB once NumPy is included."
+ }
+}

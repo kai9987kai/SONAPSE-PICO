@@ -1,0 +1,2 @@
+{"load_sec": 0.017540200002258644, "rss_before_load": 50057216, "rss_after_load": 51433472, "step_latency_us_b1": 177.39035000158765, "test": {"success": 0.805, "n": 1000, "collected": 0.942, "steps": 42.674}, "test_noise05": {"success": 0.094, "n": 500, "collected": 0.5688, "steps": 58.574}, "test_big15_res6_t90": {"success": 0.782, "n": 500, "collected": 0.9376666666666668, "steps": 62.964}, "test_dense_walls": {"success": 0.606, "n": 500, "collected": 0.8516, "steps": 46.892}, "peak_rss": 63578112}
+
